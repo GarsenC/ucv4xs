@@ -1,10 +1,11 @@
 """Register testbench-owned fixtures here; keep one suite pytest root."""
-import pytest
 
-pytest_plugins = ("ucv.pytest_selftest",)
-
-
-@pytest.fixture
-def dut_fixture():
-    """Replace with the real owner fixture bound to the generated DUT."""
-    pytest.fail("TODO: bind the generated DUT and register its owner fixture")
+pytest_plugins = (
+    "ucv.pytest_selftest",
+    "suites.cache.l2.testbenches.bus_error_unit.tests.fixtures",
+    "suites.cache.l2.testbenches.sink_c.tests.fixtures",
+    "suites.cache.l2.testbenches.txdat.tests.fixtures",
+    "suites.cache.l2.testbenches.arbiter.tests.fixtures",
+    "suites.cache.l2.testbenches.mmio_bridge_entry.tests.fixtures",
+    "suites.cache.l2.testbenches.queue.tests.fixtures",
+)
