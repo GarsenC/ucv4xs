@@ -913,7 +913,22 @@
         "source": "$UCV_UCAGENT_MASTER_ROOT/task-000082/workspace/ut_project/tests/test_bundle.py",
         "destination": "suites/cache/l2/testbenches/txdat/tests/test_bundle.py",
         "original_sha256": "8a6c974765f199b9bb5f911b8e60e5f91c179277fe61c343c874c450ba21586f",
-        "migrated_sha256": "966d0e602f942bf46de8b5bd781f63bfd053ca1048524497c61a6ac69ba9cd37"
+        "migrated_sha256": "966d0e602f942bf46de8b5bd781f63bfd053ca1048524497c61a6ac69ba9cd37",
+        "current_destination_sha256": "fe6bb85b0eb4809db5664c7fbf7d77cfabf2311c97cf204e0a4f5130257dd768",
+        "reconciliation": {
+          "date": "2026-12-10",
+          "kind": "repository port-contract lookup",
+          "historical_evidence": "results/l2-txdat-task82-final-20261206/run.json:source.files",
+          "explanation": "The historical run and migration index retain the old hash. The current binding selftest reads port_contract.ports from the canonical repository manifest instead of the task-local CSV. The original task file and CSV remain available; exact intermediate bytes matching migrated_sha256 were not recovered, so an exact intermediate diff is not certified.",
+          "current_validation": "results/pr6-txdat-binding-reconciliation-20261210",
+          "current_validation_counts": {"PASS": 2},
+          "port_contract_validation": {
+            "source_csv_sha256": "de6099eab56326caef7a99037fb9b28e8168a73e95109ddfe323aafe40c6441f",
+            "ports": 138,
+            "name_direction_width_comparison": "identical to original CSV"
+          },
+          "scope": "Fresh native binding selftests only; does not replace the historical 116-node full run or close semantic OPEN items."
+        }
       },
       {
         "source": "$UCV_UCAGENT_MASTER_ROOT/task-000082/workspace/ut_project/tests/test_env.py",
@@ -991,7 +1006,15 @@
         "source": "$UCV_UCAGENT_MASTER_ROOT/task-000082/workspace/ut_project/conftest.py",
         "destination": "suites/cache/l2/testbenches/txdat/tests/fixtures.py",
         "original_sha256": "37cb45516e4bbf423970dd7610ae6fce36e9f699453624f3e3744183554310ea",
-        "migrated_sha256": "9ac6830b0328417c0e1f31bff6e77b69d511f646ad8de47038bc63007f4aef34"
+        "migrated_sha256": "9ac6830b0328417c0e1f31bff6e77b69d511f646ad8de47038bc63007f4aef34",
+        "current_destination_sha256": "76230f61f17a9afb42e891f258748bb65e8cd80bb88c12ef7725124f08fc241e",
+        "reconciliation": {
+          "date": "2026-12-10",
+          "kind": "one trailing newline removed before integration commit",
+          "reconstruction": "SHA256(current_destination_bytes + LF) equals migrated_sha256 exactly; Python statements are unchanged.",
+          "historical_git_blob": "88786620c27292fa7a0f6f71d674c531f1fefe99",
+          "scope": "Preserves the historical migration hash; current_destination_sha256 identifies the committed fixture. The fresh binding run exercises this fixture."
+        }
       }
     ],
     "additional_files": {

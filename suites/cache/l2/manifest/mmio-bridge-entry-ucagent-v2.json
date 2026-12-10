@@ -219,6 +219,14 @@
         "destination": "suites/cache/l2/testbenches/mmio_bridge_entry/tests/fixtures.py",
         "original_sha256": "e3eb649973a5b59cb9458975e1c72374b98f6bc5a4c1d788989eb1e9ff8eeeb8",
         "migrated_sha256": "aca62b7e540c5f62aeeefc30a0871bb1e450fce5737257dc032b6327e0237c2b",
+        "current_destination_sha256": "ca0a0dd95758431510851d5582a34096c5ac2732112d0be0ee3dea3264e6d42f",
+        "reconciliation": {
+          "date": "2026-12-10",
+          "kind": "one trailing newline removed before integration commit",
+          "reconstruction": "SHA256(current_destination_bytes + LF) equals migrated_sha256 exactly; Python statements are unchanged.",
+          "historical_git_blob": "7f27edc539d41c625a3e6419a0d61c7646cac8a8",
+          "scope": "Preserves the historical migration hash; current_destination_sha256 identifies the committed fixture."
+        },
         "current_source_sha256": "e3eb649973a5b59cb9458975e1c72374b98f6bc5a4c1d788989eb1e9ff8eeeb8"
       }
     ],
