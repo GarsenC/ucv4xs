@@ -5,7 +5,6 @@ from types import SimpleNamespace
 
 import pytest
 
-from suites.cache.l2.dut.mmio_bridge_entry import DUTMmioBridgeEntryDut as DUTmmio_bridge_entry
 from suites.cache.l2.testbenches.mmio_bridge_entry.env import BridgeEnv
 from suites.cache.l2.testbenches.mmio_bridge_entry.env.bundle import evaluate_startup
 from suites.cache.l2.testbenches.mmio_bridge_entry.model import ResponseErrors, clean_read_response, clean_rx_data, upstream_response, write_data
@@ -26,6 +25,8 @@ def mmio_reference_model():
 @pytest.fixture
 def mmio_native_dut(toffee_register_dut, request, record_property, tmp_path):
     """Register the real DUT and bind its clock before creating an Execution."""
+    from suites.cache.l2.dut.mmio_bridge_entry import DUTMmioBridgeEntryDut as DUTmmio_bridge_entry
+
     seed = int(os.environ.get("UCV_SEED", "1"))
     dut = DUTmmio_bridge_entry(["mmio_bridge_entry", f"+verilator+seed+{seed}"],
         waveform_filename=str(tmp_path / "mmio_bridge_entry.fst"),

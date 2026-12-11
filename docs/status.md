@@ -4,6 +4,9 @@
 公开工程继承 `public-292ba8ef6 / DefaultConfig`；VAGQ 使用外部
 `internal-d4566d58a / DefaultConfig`。有效基线、数量与选择范围以 `ucv list/info` 为准。
 
+2026-12-11 的 [UT 入库验收记录](history/ucagent-ut-acceptance-20261211.md)登记
+最新 9 个 schema2 UT 交付及其开放验证范围；产物接收不代表产品语义签核。
+
 ## 当前结构与入口
 
 **模块树是管理主轴，DUT＋合同绑定与验收，suite 用于代码维护与执行。** 各工程

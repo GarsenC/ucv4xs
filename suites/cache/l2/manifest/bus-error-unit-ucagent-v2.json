@@ -103,6 +103,17 @@
       "env/ledger.py": "c20b08c316c41e5cf7d85faae80991d3d880f873fece6e0d1c92a42686fb4ace",
       "env/monitor.py": "07c164dbabafae2e27c3b3c1624665747d3ffe0b1254bc3901fdb3ece22d7377",
       "tests/test_coverage_accounting.py": "ef9497fdd34b140b23d06cd2d5a43b33b948782ba876fef444543f2b5db148c7"
+    },
+    "accepted_master_archive": {
+      "task": "task-000060",
+      "master": "loopback:8800",
+      "client_id": "943c9fbdd11047c19744bb4a0865e0b4",
+      "archive": "$UCV_UCAGENT_MASTER_ROOT/.ucagent/master_db/task_history/task-000060/943c9fbdd11047c19744bb4a0865e0b4/accepted",
+      "master_receipt_sha256": "4442c8fe7030dee9cc5a10120cb487b82c097294fbb53b714cd0631ea851e1ea",
+      "delivery_sha256": "8c48322b30c96ea7573fc59cb18231cc36d1517012c49fb9b543b2831b03e272",
+      "master_outcome": "succeeded",
+      "master_evidence": "accepted",
+      "receipt_artifacts_verified": 552
     }
   },
   "historical_result": {
@@ -963,5 +974,23 @@
       "waveforms",
       "full result directories"
     ]
+  },
+  "repository_recheck_20261211": {
+    "output": "results/merge-ut-20261211T073948Z-l2-bus_error_unit",
+    "seed": 1,
+    "workers": 1,
+    "run_status": "PASS",
+    "case_counts": {
+      "PASS": 303
+    },
+    "hashes": {
+      "run.json": "0b51695729b891b41169a7eaca03b1221f3590d8b77363460799a2035d4f2e12",
+      "summary.json": "fada1475a8e947278b0d5095768c1dc90f0483ad871b107d53f2e394b233f991",
+      "cases/l2/cases.json": "5d27ce843d7636559edf1f53bb01bd477ca16bfd3291e1c97b364c58fb3f1bdc",
+      "l2-builds.json": "057616c049d0535f8866094087a2207c18d35ee84ad7f602c7d3708375e7af4c",
+      "logs/l2.log": "f5a12fd75b1f39b620bebb6671e526a860f39cc246b1c2bf069a7013d2c60ada"
+    },
+    "native_build": "ae5adad84c828dae6497f1a83317fca30a58596ce830b6c8b9b50afd74fd20cb",
+    "scope": "Current consolidated testbench; not a rerun of retired task-000060 code or a new semantic decision."
   }
 }

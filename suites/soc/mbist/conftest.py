@@ -4,6 +4,9 @@ import pytest
 pytest_plugins = (
     "ucv.pytest_selftest",
     "suites.soc.mbist.testbenches.l2_cache_pipeline.tests.fixtures",
+    "suites.soc.mbist.testbenches.l2_slice0_pipeline.tests.fixtures",
+    "suites.soc.mbist.testbenches.l2_slice2_pipeline.tests.fixtures",
+    "suites.soc.mbist.testbenches.l2_slice3_pipeline.tests.fixtures",
 )
 
 
