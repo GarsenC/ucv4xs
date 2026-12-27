@@ -37,7 +37,7 @@ def test_native_fixture_lifecycle(request, monkeypatch, reset_fails):
         def fail_reset(dut):
             raise RuntimeError("injected fixture reset error")
 
-        monkeypatch.setattr(l2_slice3_pipeline_env, "reset_native_dut", fail_reset)
+        monkeypatch.setattr(env, "reset_native_dut", fail_reset)
         with pytest.raises(RuntimeError, match="injected fixture reset error"):
             request.getfixturevalue('l2_slice3_pipeline_native_dut')
         assert len(finished_duts) == 1
