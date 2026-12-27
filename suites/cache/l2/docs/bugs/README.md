@@ -8,12 +8,15 @@
 
 当前工程基线：`public-9b0eeb0a5`。未复验项不继承历史通过结论。
 
-## 未解决（2）
+## 未解决（5）
 
 | ID | 问题 | 类型 | 本基线结论 | 关闭原因 |
 |---|---|---|---|---|
 | [BUG-002](open/BUG-002-reri-control-readback.md) | RERI 控制命令位的读回值与参考模型不一致 | investigation | 未解决 | — |
 | [BUG-003](open/BUG-003-reri-ce-counter.md) | RERI 可纠正错误计数的饱和与回绕分歧 | investigation | 未解决 | — |
+| [BUG-004](open/BUG-004-partial-write.md) | 部分行写入后的上半行与参考数据不符 | investigation | 未解决 | — |
+| [BUG-005](open/BUG-005-probe-hold.md) | 探测通道阻塞期间载荷改变 | investigation | 未解决 | — |
+| [BUG-006](open/BUG-006-stash-target.md) | Stash 数据目标的正向证据缺失 | investigation | 未解决 | — |
 
 ## 已关闭（0）
 

@@ -1093,18 +1093,18 @@
       "testbench": "coupled_l2",
       "design_spec": "docs/spec/design/coupled_l2.md",
       "verification_spec": "docs/spec/verification/coupled_l2.md",
-      "environment": "testbenches/coupled_l2/env.py",
+      "environment": "testbenches/coupled_l2/env/__init__.py",
       "chisel": [
         "XSCache/src/main/scala/coupledL2/CoupledL2.scala"
       ],
       "tests": [
         "testbenches/coupled_l2/tests"
       ],
-      "smoke": "testbenches/coupled_l2/tests/test_coupled_l2_smoke.py::test_smoke",
+      "smoke": "testbenches/coupled_l2/tests/test_native_dut_fixture.py::test_native_dut_starts_quiescent",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "CoupledL2",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top.inner_l2cache",
         "direct_parents": [
@@ -1119,7 +1119,8 @@
           "line": 425
         }
       },
-      "module_id": "M-618e2a53f4bf"
+      "module_id": "M-618e2a53f4bf",
+      "source_manifest": "manifest/coupled_l2.json"
     },
     "l2top": {
       "testbench": "l2top",
