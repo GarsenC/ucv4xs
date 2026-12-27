@@ -6,7 +6,7 @@ from suites.cache.l2.testbenches.l_credit2_decoupled.coverage import QueueObserv
 from suites.cache.l2.testbenches.l_credit2_decoupled.transactions import FLIT_WIDTH, OPCODE_INDEX, OUTPUT_FIELDS
 
 
-_TOP = "l_credit2_decoupled_top.LCredit2Decoupled."
+_TOP = "LCredit2DecoupledDut_top.LCredit2Decoupled."
 _INTERNALS = {
     "count": ("queue.io_count", 3),
     "inflight": ("lcreditInflight", 3),
