@@ -40,7 +40,7 @@
 | `mshr_buffer` / `MSHRBuffer` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](mshr_buffer.md) | [实现、用例与命令](../../../testbenches/mshr_buffer/README.md) |
 | `prefetch_receiver` / `PrefetchReceiver` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](prefetch_receiver.md) | [实现、用例与命令](../../../testbenches/prefetch_receiver/README.md) |
 | `coupled_l2` / `CoupledL2` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](coupled_l2.md) | [实现、用例与命令](../../../testbenches/coupled_l2/README.md) |
-| `l2top` / `L2Top` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](l2top.md) | [实现、用例与命令](../../../testbenches/l2top/README.md) |
+| `l2top` / `L2Top` | 接入状态未登记；查合同与运行证据 | [范围、工作与完成条件](l2top.md) | [实现、用例与命令](../../../testbenches/l2top/README.md) |
 | `slice0` / `Slice` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice0.md) | [实现、用例与命令](../../../testbenches/slice0/README.md) |
 | `slice1` / `Slice_1` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice1.md) | [实现、用例与命令](../../../testbenches/slice1/README.md) |
 | `slice2` / `Slice_2` | 旧基线观察 public-e716c7658；当前需重核 | [范围、工作与完成条件](slice2.md) | [实现、用例与命令](../../../testbenches/slice2/README.md) |

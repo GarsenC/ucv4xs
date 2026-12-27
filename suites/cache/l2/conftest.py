@@ -3,6 +3,7 @@ import pytest
 
 pytest_plugins = (
     "suites.cache.l2.testbenches.coupled_l2.tests.fixtures",
+    "suites.cache.l2.testbenches.l2top.tests.fixtures",
     "suites.cache.l2.testbenches.p_best_offset_prefetch.tests.fixtures",
     "suites.cache.l2.testbenches.reri_error_adapter.tests.fixtures",
     "ucv.pytest_selftest",

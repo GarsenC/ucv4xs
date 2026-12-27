@@ -8,7 +8,7 @@
 
 当前工程基线：`public-9b0eeb0a5`。未复验项不继承历史通过结论。
 
-## 未解决（5）
+## 未解决（6）
 
 | ID | 问题 | 类型 | 本基线结论 | 关闭原因 |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@
 | [BUG-004](open/BUG-004-partial-write.md) | 部分行写入后的上半行与参考数据不符 | investigation | 未解决 | — |
 | [BUG-005](open/BUG-005-probe-hold.md) | 探测通道阻塞期间载荷改变 | investigation | 未解决 | — |
 | [BUG-006](open/BUG-006-stash-target.md) | Stash 数据目标的正向证据缺失 | investigation | 未解决 | — |
+| [BUG-007](open/BUG-007-stash-retry.md) | L3 Stash 首次请求的 AllowRetry 为零 | investigation | 未解决 | — |
 
 ## 已关闭（0）
 

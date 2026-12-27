@@ -1126,18 +1126,18 @@
       "testbench": "l2top",
       "design_spec": "docs/spec/design/l2top.md",
       "verification_spec": "docs/spec/verification/l2top.md",
-      "environment": "testbenches/l2top/env.py",
+      "environment": "testbenches/l2top/env/__init__.py",
       "chisel": [
         "src/main/scala/xiangshan/L2Top.scala"
       ],
       "tests": [
         "testbenches/l2top/tests"
       ],
-      "smoke": "testbenches/l2top/tests/test_l2top_smoke.py::test_smoke",
+      "smoke": "testbenches/l2top/tests/test_irq_api.py::test_nmi_0_level_transaction",
       "binding": {
-        "observed_baseline": "public-e716c7658",
+        "observed_baseline": "public-9b0eeb0a5",
         "observed_top": "L2Top",
-        "verification_state": "scaffold",
+        "verification_state": "implemented",
         "availability": "present",
         "sample_instance": "XSTop.core_with_l2.l2top",
         "direct_parents": [
@@ -1152,7 +1152,8 @@
           "line": 416
         }
       },
-      "module_id": "M-1f51ba548479"
+      "module_id": "M-1f51ba548479",
+      "source_manifest": "manifest/l2top.json"
     },
     "slice0": {
       "testbench": "slice0",
