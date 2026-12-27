@@ -38,6 +38,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Mapping
 
+from .backend import RefillClockBackend as XCommClockBackend
 from toffee import (
     Bundle,
     CombStable,
@@ -45,7 +46,6 @@ from toffee import (
     Field,
     RisingEdge,
     Scoreboard,
-    XCommClockBackend,
 )
 
 from suites.cache.llc.testbenches.refill_unit.coverage.monitor import CoverageMonitor
