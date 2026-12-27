@@ -90,7 +90,7 @@ def l2_cache_pipeline_env(l2_cache_pipeline_native_dut, l2_cache_pipeline_startu
             async with open_env(
                 l2_cache_pipeline_native_dut,
                 capture=capture,
-                l2_cache_pipeline_startup_reset=l2_cache_pipeline_startup_reset,
+                startup_reset=l2_cache_pipeline_startup_reset,
                 startup_expect=startup_expect,
             ) as agent:
                 yield agent
