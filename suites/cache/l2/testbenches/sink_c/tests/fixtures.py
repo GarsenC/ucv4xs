@@ -30,7 +30,7 @@ def _requested_seed(config: pytest.Config) -> int:
 def _verify_wrapper_source() -> None:
     from suites.cache.l2.dut.sink_c import DUTSinkCDut, libUT_SinkCDut
     source = Path(inspect.getfile(DUTSinkCDut)).resolve()
-    if source != _WRAPPER_PATH:
+    if source != _WRAPPER_PATH.resolve(strict=True):
         raise ImportError(f"SinkC wrapper resolved to {source}, expected {_WRAPPER_PATH}")
 
 
