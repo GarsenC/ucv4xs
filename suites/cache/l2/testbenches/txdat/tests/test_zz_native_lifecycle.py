@@ -1,6 +1,7 @@
 """Native lifecycle checks for generated TXDAT initialization and finish paths."""
 
 import ctypes
+import re
 from pathlib import Path
 
 import pytest
@@ -58,9 +59,14 @@ def test_native_finish_export_call(request, toffee_register_dut):
     _set_known_idle_inputs(dut, reset=1)
     dut.Step(1)
 
-    library = Path(txdat.__file__).with_name("libUTtxdat.so")
-    image = ctypes.CDLL(str(library))
-    finish = image.finish_PfBDHOQSLtq
+    package = Path(txdat.__file__).resolve().parent
+    # Picker gives the exported function a new suffix on each build.
+    wrapper = (package / "TxdatDut_top.sv").read_text(encoding="utf-8")
+    (symbol,) = re.findall(
+        r'^\s*export\s+"DPI-C"\s+function\s+(finish_\w+)\s*;', wrapper, re.MULTILINE
+    )
+    image = ctypes.CDLL(str(package / "libUTTxdatDut.so"))
+    finish = getattr(image, symbol)
     finish.argtypes = []
     finish.restype = None
     finish()
