@@ -7,13 +7,68 @@
       "tests": {
         "PASS": 85
       },
-      "run": "results/20261224T095205Z-331a3566"
+      "run": "results/20261224T095205Z-331a3566",
+      "follow_up": {
+        "task": "task-000018",
+        "run": "results/20261228T032957Z-35d5074f",
+        "baseline": "public-292ba8ef6",
+        "receipt_sha256": "9272e82d36fac8a3abc03dc91017b4368145fcfffa22cdde0b4ad2d1ada5019e",
+        "evidence": "accepted",
+        "completed": 32,
+        "skipped": 7,
+        "tests": {
+          "PASS": 102
+        },
+        "source_sha256": "991fc8591b8af8a19ccd2c1a035d6e6ecc7eec31abbce877a87ddbdddadb8fdd"
+      }
     },
     {
       "task": "project-dfb6ed0a81a84fb3",
       "runner": "UCV direct",
       "run": "regress-0KZdz9",
-      "verdict": "INCOMPLETE"
+      "verdict": "INCOMPLETE",
+      "regression": {
+        "suite": "l2",
+        "dut": "spec_miss_a_buffer",
+        "run": "regress-0KZdz9",
+        "status": "PASS",
+        "source_stable": true,
+        "source_sha256": "0be719ddcd77f6d6dab8cc6cfd0b15b595c7b2ec4ad71fa746bb4eada28d66bf",
+        "counts": {
+          "PASS": 101
+        },
+        "native": {
+          "branch": {
+            "hit": 10,
+            "found": 10,
+            "coverage": 100.0
+          },
+          "toggle": {
+            "hit": 1474,
+            "found": 1630,
+            "coverage": 90.42944785276073
+          },
+          "line": {
+            "hit": 72,
+            "found": 74,
+            "coverage": 97.29729729729729
+          }
+        },
+        "functional_groups": 8,
+        "seed": 1,
+        "workers": 1,
+        "completed_at": "2026-12-27T13:17:52.777521+00:00",
+        "build": "a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5",
+        "hashes": {
+          "run.json": "fa1a535482fd7c5399f4abc98880cfe70f2790fc12b363636140dd6acd8097f8",
+          "summary.json": "66bc1455da14c8128e89486baabdb4bacb114f4b39df66be8f07a7ed346742a6",
+          "l2-builds.json": "ddb495dc25026ea3b88c9584d09f39a7cc9e2d49819793749e665fffba014777",
+          "cases/l2/cases.json": "49585c73986b58e672145a5fa77afc6f763bb87326def2bc969d4aca4ed16cbf",
+          "l2/manifest.json": "d1fed0d8b1e0c01a7f2172c3c96481925df148bdb854b19ad5916ed291d7893d",
+          "l2/native/a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5/coverage.dat": "3f7f82751351ff132d797b9e982369658acc9f928c9e74b8314c536e768f765c",
+          "logs/l2.log": "df0c413cbed24a370e1dadf3dc56d40152f0445fbef01424f6f83a221030976e"
+        }
+      }
     }
   ],
   "current_to_schema2": {
@@ -79,6 +134,7 @@
     "tests/test_native_coverage.py::test_bare_icache_alias_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_bare_icache_alias_through_both_slots",
     "tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots",
     "tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots",
+    "tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots",
     "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot",
     "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_with_independent_icache": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_sv48_ptw_fsm_get_with_independent_icache",
     "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]": "testbenches/spec_miss_a_buffer/tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]",
@@ -126,7 +182,7 @@
     },
     "verification": {
       "source_sha256": "9dcc889949628f5153e7dacb2061cf0c7ffdd07d9700091db42713fc8016369d",
-      "migrated_sha256": "a1e5bfec30c0df66ceb7a1630e664dd957c5a682621da9e6fcbcb52d29a0da4b"
+      "migrated_sha256": "04b3c451edb61e7597be33d129357bd16f0f814f56c428e1ef6931455679357e"
     }
   },
   "historical_reference_sha256": {
@@ -147,12 +203,12 @@
   "repository_regression": {
     "suite": "l2",
     "dut": "spec_miss_a_buffer",
-    "run": "regress-0KZdz9",
+    "run": "regress-pdvMkI",
     "status": "PASS",
     "source_stable": true,
-    "source_sha256": "0be719ddcd77f6d6dab8cc6cfd0b15b595c7b2ec4ad71fa746bb4eada28d66bf",
+    "source_sha256": "3fec1da01bd0793e6b11eae45e53a60e562ad97571561c43ee9fec4681b98a7b",
     "counts": {
-      "PASS": 101
+      "PASS": 102
     },
     "native": {
       "branch": {
@@ -161,9 +217,9 @@
         "coverage": 100.0
       },
       "toggle": {
-        "hit": 1474,
+        "hit": 1518,
         "found": 1630,
-        "coverage": 90.42944785276073
+        "coverage": 93.12883435582822
       },
       "line": {
         "hit": 72,
@@ -174,17 +230,18 @@
     "functional_groups": 8,
     "seed": 1,
     "workers": 1,
-    "completed_at": "2026-12-27T13:17:52.777521+00:00",
+    "completed_at": "2026-12-29T02:11:48.663368+00:00",
     "build": "a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5",
     "hashes": {
-      "run.json": "fa1a535482fd7c5399f4abc98880cfe70f2790fc12b363636140dd6acd8097f8",
-      "summary.json": "66bc1455da14c8128e89486baabdb4bacb114f4b39df66be8f07a7ed346742a6",
+      "run.json": "4d0b5fc7e40f70bcd081e760cf9034562f7db392eab683fc9402c008d4ab4b81",
+      "summary.json": "b3ccb30aa32abcd6c749f8afb233f99b548ada5bda92f76714f70abba6904d6f",
       "l2-builds.json": "ddb495dc25026ea3b88c9584d09f39a7cc9e2d49819793749e665fffba014777",
-      "cases/l2/cases.json": "49585c73986b58e672145a5fa77afc6f763bb87326def2bc969d4aca4ed16cbf",
-      "l2/manifest.json": "d1fed0d8b1e0c01a7f2172c3c96481925df148bdb854b19ad5916ed291d7893d",
-      "l2/native/a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5/coverage.dat": "3f7f82751351ff132d797b9e982369658acc9f928c9e74b8314c536e768f765c",
-      "logs/l2.log": "df0c413cbed24a370e1dadf3dc56d40152f0445fbef01424f6f83a221030976e"
-    }
+      "cases/l2/cases.json": "b2ec2e0bbf660271aa62052abd92bdf7efbedcaf4387cebce973fff3967a72cc",
+      "l2/manifest.json": "35280a843d35efc45fad552f7c280d4245c6a509219e1e9f559cd53944488177",
+      "l2/native/a3bdc1257da1e9e0a51b671a0a36b0697099c4bab53182856b6dd1afa1e50ed5/coverage.dat": "97b0482f83c3b3feb4ae9ede4762d24956bb29562d60d9b70d67dddd04e7f978",
+      "logs/l2.log": "0301a5fcc38111dc9f19621db0794ef2388b4d47df90969c8f377224f8c463a5"
+    },
+    "runner": "UCV direct"
   },
   "non_pass": {},
   "ucv_acceptance": {
@@ -238,7 +295,7 @@
   "functional_coverage": {
     "coverage": 100.0,
     "covered": true,
-    "report_sha256": "e104ee4f3d48c04cd14f71066bf54e079e67ade42284541fe34ce1d2410ea3b0",
+    "report_sha256": "4878bfdaa435c36708a025732d9ab52e9e0ace2d92efd191d2e21b8deaef43b4",
     "groups": [
       {
         "instance": "spec_miss_a_buffer.G-ADMISSION",
@@ -330,6 +387,7 @@
       "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-1]",
       "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[alias-2]",
       "tests/test_native_coverage.py::test_ordinary_payload_checker_rejects_changed_field[source-16]",
+      "tests/test_native_coverage.py::test_pma_configured_high_pa_through_both_slots",
       "tests/test_native_coverage.py::test_sv48_canonical_halves_through_both_slots",
       "tests/test_native_coverage.py::test_sv48_dcache_vaddr_through_both_slots",
       "tests/test_native_coverage.py::test_sv48_ptw_fsm_get_single_slot",

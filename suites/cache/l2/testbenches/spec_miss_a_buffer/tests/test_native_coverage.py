@@ -10,11 +10,22 @@ from suites.cache.l2.testbenches.spec_miss_a_buffer.transactions import Enqueue,
 
 DDR_START = 0x80000000
 DDR_END = 0x80000000000
+PMA_HIGH_START = 1 << 43
+PMA_HIGH_END = 1 << 48
 BLOCK_BYTES = 64
 CMO_QUEUE_GRANULE = 16
 CMO_ADDRESS = 0x80200000
 PA_BITS = (*range(24, 31), *range(32, 43))
 DELIVERY_BUDGET = 8
+
+
+def _dcache_mode1_alias(virtual_address):
+    """Compute the locked DCache alias over VA[47:12] bit lanes."""
+    vpn = (virtual_address & ((1 << 48) - 1)) >> 12
+    even_lane = 0x555555555
+    low = (vpn & even_lane).bit_count() % 2
+    high = (vpn & (even_lane << 1)).bit_count() % 2
+    return (high << 1) | low
 
 
 def _ordinary(uid, payload):
@@ -190,10 +201,10 @@ async def _check_ordinary_pair(spec_miss_a_buffer_env, head, tail):
     assert idle.sample.deq is None and idle.delivered is None
 
 
-@pytest.mark.parametrize('spec_miss_a_buffer_env', range(4), indirect=True, ids=[f"slice-{i}" for i in range(4)])
+@pytest.mark.parametrize("spec_miss_a_buffer_env", range(4), indirect=True, ids=[f"slice-{i}" for i in range(4)])
 @pytest.mark.scenario("S-ENQUEUE", "S-HEAD", "S-COMPACT")
 async def test_cacheable_ddr_bits_and_distinct_clients(spec_miss_a_buffer_env, request):
-    slice_id = request.node.callspec.params['spec_miss_a_buffer_env']
+    slice_id = request.node.callspec.params["spec_miss_a_buffer_env"]
     base = DDR_START + 0x100 + slice_id * BLOCK_BYTES
     # Walking physical bits expose dropped, swapped, or aliased address bits.
     # Also test a different lower set and a block at the upper DDR boundary,
@@ -342,14 +353,14 @@ class Sv48ReadPage:
         offer = grant.offer(uid)
         # L1Cache.scala:81–92 and DCacheWrapper.scala:308–318 select
         # mode 1. Each alias bit is parity across its bit lane in VA[47:12].
-        vpn = (virtual_address & ((1 << 48) - 1)) >> 12
-        even_lane = 0x555555555
-        low = (vpn & even_lane).bit_count() % 2
-        high = (vpn & (even_lane << 1)).bit_count() % 2
         # The normal load carries VA[49:6] through LoadPipe and MissQueue.
         # VA[49:48] is sign-extended metadata outside the alias calculation.
         block_vaddr = (virtual_address & ((1 << 50) - 1)) // BLOCK_BYTES
-        payload = replace(offer.enq.payload, alias=(high << 1) | low, vaddr=block_vaddr)
+        payload = replace(
+            offer.enq.payload,
+            alias=_dcache_mode1_alias(virtual_address),
+            vaddr=block_vaddr,
+        )
         return _ordinary(uid, payload)
 
 
@@ -410,6 +421,100 @@ async def test_sv48_canonical_halves_through_both_slots(spec_miss_a_buffer_env):
         assert spec_miss_a_buffer_env.status(data.uid) == "delivered"
 
     assert instruction_mshr.pending is None
+    await spec_miss_a_buffer_env.finish(timeout_cycles=0, observe_cycles=3)
+
+
+@dataclass(frozen=True)
+class PmaConfiguredSv48Page:
+    """One S-mode Sv48 leaf after legal M-mode PMP/PMA CSR configuration.
+
+    The reset PMA fallback is deny-only, but PMP.scala:83-137,300-365 uses
+    PMPReadWriteMethodBare to make the PMP/PMA CSRs writable while unlocked.
+    CSR.scala:429-433 distributes a legal CSR write, and MemBlock.scala:764-775
+    connects that stream to PMP. Generated PMP.sv:1388-1423,2637,3392-3393
+    shows that index 31 is the all-48-bit NAPOT fallback (L=0, cfg 0x18) and
+    its merged configuration word is CSR 0x7C6. Replacing only its high byte
+    with 0x5F grants C/R/W/X; PMAEntryModule.scala:45-93 confirms the unlocked
+    write/readback path. An M-mode 48-bit NAPOT PMP rule with R/W/X then
+    permits the S-mode load or fetch. PMP.scala:403-459,562-610 applies PMP
+    and always applies PMA; LoadUnitS2.sv:409-423 keeps a permitted cacheable
+    access on the normal DCache miss path. The locked load-sv48-upper review
+    supplies the independent canonical VA and leaf-permission precondition.
+    """
+
+    virtual_page: int
+    physical_page: int
+    executable: bool = False
+
+    def __post_init__(self):
+        assert type(self.executable) is bool
+        assert self.virtual_page % 4096 == self.physical_page % 4096 == 0
+        assert self.virtual_page >> 47 in (0, (1 << 17) - 1)
+        assert PMA_HIGH_START <= self.physical_page <= PMA_HIGH_END - 4096
+        # PMP.scala:187-199 maps the 48-bit NAPOT range to this address.
+        assert (((1 << 47) - 1) >> 2) == 0x1FFFFFFFFFFF
+        # The fallback config is unlocked before and after the modeled write.
+        assert 0x18 & 0x80 == 0
+        assert 0x5F == 0x18 | 0x40 | 0x04 | 0x02 | 0x01
+        # V|R|A for a read leaf, or V|R|X|A for an executable leaf.
+        assert self.leaf_pte in (0x43, 0x47)
+
+    @property
+    def leaf_pte(self):
+        return 0x47 if self.executable else 0x43
+
+    def offer(self, uid, offset):
+        assert 0 <= offset < 4096 and offset % BLOCK_BYTES == 0
+        virtual_address = self.virtual_page + offset
+        physical_address = self.physical_page + offset
+        assert PMA_HIGH_START <= physical_address <= PMA_HIGH_END - BLOCK_BYTES
+        assert (physical_address >> 6) & 3 == 0
+        if self.executable:
+            # ICacheMshr.scala:67-73,97-119 and the locked parent bind
+            # alias=PC[13:12], source=0x90, reqSource=1 and vaddr=0.
+            alias = ((virtual_address // BLOCK_BYTES) % 256) >> 6
+            payload = Payload(
+                4, 0, 6, 0x90, physical_address, 1, alias, 0, False, False,
+            )
+        else:
+            # The normal DCache load preserves VA[49:6] through LoadPipe and
+            # MissQueue after the modeled Sv48 translation.
+            block_vaddr = (virtual_address & ((1 << 50) - 1)) // BLOCK_BYTES
+            payload = Payload(
+                6, 0, 6, 0x40, physical_address, 2,
+                _dcache_mode1_alias(virtual_address), block_vaddr, True, False,
+            )
+        return _ordinary(uid, payload)
+
+
+@pytest.mark.scenario("S-ENQUEUE", "S-HEAD", "S-COMPACT")
+async def test_pma_configured_high_pa_through_both_slots(spec_miss_a_buffer_env):
+    # Both pages lie in [2^43, 2^48), the unlocked fallback configured above.
+    # Their PA[47:43] values are 10000 and 01111, so adjacent histories toggle
+    # every high physical-address bit in both directions.
+    page_bit47 = 1 << 47
+    page_lower_high = (1 << 47) - (1 << 43)
+    data_bit47 = PmaConfiguredSv48Page(
+        0x0000000030002000, page_bit47, executable=False,
+    )
+    data_lower_high = PmaConfiguredSv48Page(
+        0x0000000040002000, page_lower_high, executable=False,
+    )
+    fetch_bit47 = PmaConfiguredSv48Page(
+        0x0000000050002000, page_bit47, executable=True,
+    )
+    fetch_lower_high = PmaConfiguredSv48Page(
+        0x0000000060002000, page_lower_high, executable=True,
+    )
+    histories = (
+        (data_bit47, fetch_lower_high),
+        (data_lower_high, fetch_bit47),
+        (data_bit47, fetch_lower_high),
+    )
+    for index, (head_page, tail_page) in enumerate(histories):
+        head = head_page.offer(f"pma-high-head-{index}", 0x100)
+        tail = tail_page.offer(f"pma-high-tail-{index}", 0x100)
+        await _check_ordinary_pair(spec_miss_a_buffer_env, head, tail)
     await spec_miss_a_buffer_env.finish(timeout_cycles=0, observe_cycles=3)
 
 
